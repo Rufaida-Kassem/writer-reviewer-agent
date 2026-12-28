@@ -1,6 +1,14 @@
 """Streamlit chat UI for the writer-reviewer workflow."""
 
+import os
+
 import streamlit as st
+
+# Load the key BEFORE importing the workflow, which creates the NVIDIA client
+try:
+    os.environ["NVIDIA_API_KEY"] = st.secrets["NVIDIA_API_KEY"].strip()
+except (KeyError, FileNotFoundError):
+    pass  # running locally: the key comes from .env
 
 from writer_reviewer import MAX_ATTEMPTS, PASS_SCORE, workflow
 
