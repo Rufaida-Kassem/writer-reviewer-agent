@@ -1,0 +1,24 @@
+[project]
+name = "workflow1"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "rufaida-kassem01", email = "rufaidahkassem@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "dotenv>=0.9.9",
+    "langchain-nvidia-ai-endpoints>=1.5.0",
+    "langgraph>=1.3.6",
+    "pydantic>=2.14.4",
+    "pygraphviz>=2.0.4",
+    "streamlit>=1.69.0",
+]
+
+[project.scripts]
+workflow1 = "workflow1:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
